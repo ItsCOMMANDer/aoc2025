@@ -23,10 +23,10 @@ bool findOverlapAndMerge(struct rangeLinkedList *list) {
 
             if(range_A == range_B || range_B->next == NULL || (range_B->start == 0 && range_B->end == 0)) goto skipB;
 
-            printf("Comparing %lu-%lu TO %lu-%lu\n", range_A->start, range_A->end, range_B->start, range_B->end);
+            //printf("Comparing %lu-%lu TO %lu-%lu\n", range_A->start, range_A->end, range_B->start, range_B->end);
 
             if(range_A->start < range_B->start && range_A->end < range_B->end && range_A->end >= range_B->start) {
-                printf("Tis 1?\n");
+                //printf("Tis 1?\n");
                 range_A->end = range_B->end;
                 
                 // tmp is used to find the node right before B
@@ -42,13 +42,13 @@ bool findOverlapAndMerge(struct rangeLinkedList *list) {
 
 
             if(range_A->start <= range_B->start && range_A->end >= range_B->end) {
-                printf("Tis 2?\n");
+                //printf("Tis 2?\n");
                 // tmp is used to find the node right before B
                 struct rangeLinkedList *tmp = list;
                 while(tmp->next != range_B) {
-                    printf("A\n");
+                    //printf("A\n");
                     tmp = tmp->next;
-                    printf("B\n");
+                    //printf("B\n");
                 }
 
                 tmp->next = range_B->next;
@@ -59,7 +59,7 @@ bool findOverlapAndMerge(struct rangeLinkedList *list) {
             }
 
             if(range_A->start >= range_B->start && range_A->end <= range_B->end) {
-                printf("Tis 3?\n");
+                //printf("Tis 3?\n");
                 // tmp is used to find the node right before B
                 struct rangeLinkedList *tmp = list;
                 while(tmp->next != range_A) {tmp = tmp->next;}
@@ -72,7 +72,7 @@ bool findOverlapAndMerge(struct rangeLinkedList *list) {
             }
 
             if(range_A->start > range_B->start && range_A->end > range_B->end && range_A->start <= range_B->end) {
-                printf("Tis 4?\n");
+                //printf("Tis 4?\n");
                 range_B->end = range_A->end;
 
                 // tmp is used to find the node right before B
